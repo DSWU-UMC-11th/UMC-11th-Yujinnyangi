@@ -1,5 +1,7 @@
 import { cn } from "../../utils/cn";
 
+const VISIBLE_PAGE_COUNT = 5;
+
 type PaginationProps = {
   currentPage: number;
   totalPages: number;
@@ -11,7 +13,19 @@ export default function Pagination({
   totalPages,
   onPageChange,
 }: PaginationProps) {
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  // 번호 버튼은 한 번에 VISIBLE_PAGE_COUNT개만 보여 줘요.
+  const visibleCount = Math.min(VISIBLE_PAGE_COUNT, totalPages);
+  const startPage = Math.max(
+    1,
+    Math.min(
+      currentPage - Math.floor(VISIBLE_PAGE_COUNT / 2),
+      totalPages - visibleCount + 1,
+    ),
+  );
+  const pages = Array.from(
+    { length: visibleCount },
+    (_, index) => startPage + index,
+  );
   const arrowClass =
     "flex h-7 w-7 cursor-pointer items-center justify-center border-none bg-transparent p-0 disabled:cursor-default disabled:opacity-30";
 
